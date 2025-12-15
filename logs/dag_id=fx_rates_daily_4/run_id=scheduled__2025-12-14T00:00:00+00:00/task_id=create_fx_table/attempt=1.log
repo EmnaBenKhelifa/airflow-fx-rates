@@ -1,0 +1,54 @@
+[2025-12-15T15:25:54.427+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2025-12-15T15:25:54.447+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: fx_rates_daily_4.create_fx_table scheduled__2025-12-14T00:00:00+00:00 [queued]>
+[2025-12-15T15:25:54.455+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: fx_rates_daily_4.create_fx_table scheduled__2025-12-14T00:00:00+00:00 [queued]>
+[2025-12-15T15:25:54.455+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 1
+[2025-12-15T15:25:54.470+0000] {taskinstance.py:2330} INFO - Executing <Task(SQLExecuteQueryOperator): create_fx_table> on 2025-12-14 00:00:00+00:00
+[2025-12-15T15:25:54.477+0000] {standard_task_runner.py:64} INFO - Started process 75405 to run task
+[2025-12-15T15:25:54.481+0000] {standard_task_runner.py:90} INFO - Running: ['airflow', 'tasks', 'run', 'fx_rates_daily_4', 'create_fx_table', 'scheduled__2025-12-14T00:00:00+00:00', '--job-id', '27', '--raw', '--subdir', 'DAGS_FOLDER/fx_rates.py', '--cfg-path', '/tmp/tmp_0r0vkoa']
+[2025-12-15T15:25:54.484+0000] {standard_task_runner.py:91} INFO - Job 27: Subtask create_fx_table
+[2025-12-15T15:25:54.535+0000] {task_command.py:426} INFO - Running <TaskInstance: fx_rates_daily_4.create_fx_table scheduled__2025-12-14T00:00:00+00:00 [running]> on host artefact-vm-emnabenkhelifa.europe-west9-b.c.essential-sum-478510-g1.internal
+[2025-12-15T15:25:54.610+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='fx_rates_daily_4' AIRFLOW_CTX_TASK_ID='create_fx_table' AIRFLOW_CTX_EXECUTION_DATE='2025-12-14T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2025-12-14T00:00:00+00:00'
+[2025-12-15T15:25:54.612+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2025-12-15T15:25:54.612+0000] {sql.py:276} INFO - Executing: 
+        CREATE TABLE IF NOT EXISTS fx_rates (
+            base_currency  text,
+            quote_currency text,
+            rate           numeric,
+            run_date       date,
+            PRIMARY KEY (quote_currency, run_date)
+        );
+        
+[2025-12-15T15:25:54.617+0000] {base.py:84} INFO - Using connection ID 'my_postgres' for task execution.
+[2025-12-15T15:25:54.623+0000] {base.py:84} INFO - Using connection ID 'my_postgres' for task execution.
+[2025-12-15T15:25:54.628+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2025-12-15T15:25:54.629+0000] {taskinstance.py:2905} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/emna/.pyenv/versions/3.11.8/envs/fx_rate/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emna/.pyenv/versions/3.11.8/envs/fx_rate/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emna/.pyenv/versions/3.11.8/envs/fx_rate/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 401, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emna/.pyenv/versions/3.11.8/envs/fx_rate/lib/python3.11/site-packages/airflow/providers/common/sql/operators/sql.py", line 282, in execute
+    output = hook.run(
+             ^^^^^^^^^
+  File "/home/emna/.pyenv/versions/3.11.8/envs/fx_rate/lib/python3.11/site-packages/airflow/providers/common/sql/hooks/sql.py", line 397, in run
+    with closing(self.get_conn()) as conn:
+                 ^^^^^^^^^^^^^^^
+  File "/home/emna/.pyenv/versions/3.11.8/envs/fx_rate/lib/python3.11/site-packages/airflow/providers/postgres/hooks/postgres.py", line 161, in get_conn
+    self.conn = psycopg2.connect(**conn_args)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emna/.pyenv/versions/3.11.8/envs/fx_rate/lib/python3.11/site-packages/psycopg2/__init__.py", line 122, in connect
+    conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: fe_sendauth: no password supplied
+
+[2025-12-15T15:25:54.636+0000] {taskinstance.py:1206} INFO - Marking task as FAILED. dag_id=fx_rates_daily_4, task_id=create_fx_table, run_id=scheduled__2025-12-14T00:00:00+00:00, execution_date=20251214T000000, start_date=20251215T152554, end_date=20251215T152554
+[2025-12-15T15:25:54.648+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 27 for task create_fx_table (connection to server at "localhost" (127.0.0.1), port 5432 failed: fe_sendauth: no password supplied
+; 75405)
+[2025-12-15T15:25:54.693+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 1
+[2025-12-15T15:25:54.718+0000] {taskinstance.py:3503} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2025-12-15T15:25:54.725+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

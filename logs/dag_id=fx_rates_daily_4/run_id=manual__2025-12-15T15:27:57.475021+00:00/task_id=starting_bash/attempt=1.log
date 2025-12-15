@@ -1,0 +1,21 @@
+[2025-12-15T15:28:01.794+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2025-12-15T15:28:01.813+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: fx_rates_daily_4.starting_bash manual__2025-12-15T15:27:57.475021+00:00 [queued]>
+[2025-12-15T15:28:01.820+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: fx_rates_daily_4.starting_bash manual__2025-12-15T15:27:57.475021+00:00 [queued]>
+[2025-12-15T15:28:01.820+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 1
+[2025-12-15T15:28:01.836+0000] {taskinstance.py:2330} INFO - Executing <Task(BashOperator): starting_bash> on 2025-12-15 15:27:57.475021+00:00
+[2025-12-15T15:28:01.842+0000] {standard_task_runner.py:64} INFO - Started process 76777 to run task
+[2025-12-15T15:28:01.847+0000] {standard_task_runner.py:90} INFO - Running: ['airflow', 'tasks', 'run', 'fx_rates_daily_4', 'starting_bash', 'manual__2025-12-15T15:27:57.475021+00:00', '--job-id', '28', '--raw', '--subdir', 'DAGS_FOLDER/fx_rates.py', '--cfg-path', '/tmp/tmpw6n70zfc']
+[2025-12-15T15:28:01.849+0000] {standard_task_runner.py:91} INFO - Job 28: Subtask starting_bash
+[2025-12-15T15:28:01.898+0000] {task_command.py:426} INFO - Running <TaskInstance: fx_rates_daily_4.starting_bash manual__2025-12-15T15:27:57.475021+00:00 [running]> on host artefact-vm-emnabenkhelifa.europe-west9-b.c.essential-sum-478510-g1.internal
+[2025-12-15T15:28:01.971+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='fx_rates_daily_4' AIRFLOW_CTX_TASK_ID='starting_bash' AIRFLOW_CTX_EXECUTION_DATE='2025-12-15T15:27:57.475021+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-12-15T15:27:57.475021+00:00'
+[2025-12-15T15:28:01.973+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2025-12-15T15:28:01.974+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2025-12-15T15:28:01.975+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', "echo 'Starting FX Rates DAG for 2025-12-15'"]
+[2025-12-15T15:28:01.987+0000] {subprocess.py:86} INFO - Output:
+[2025-12-15T15:28:01.989+0000] {subprocess.py:93} INFO - Starting FX Rates DAG for 2025-12-15
+[2025-12-15T15:28:01.989+0000] {subprocess.py:97} INFO - Command exited with return code 0
+[2025-12-15T15:28:01.990+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2025-12-15T15:28:02.014+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=fx_rates_daily_4, task_id=starting_bash, run_id=manual__2025-12-15T15:27:57.475021+00:00, execution_date=20251215T152757, start_date=20251215T152801, end_date=20251215T152802
+[2025-12-15T15:28:02.059+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 0
+[2025-12-15T15:28:02.088+0000] {taskinstance.py:3503} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2025-12-15T15:28:02.093+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

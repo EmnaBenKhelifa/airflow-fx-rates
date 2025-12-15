@@ -1,0 +1,17 @@
+[2025-12-15T15:25:46.637+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2025-12-15T15:25:46.658+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: fx_rates_daily_4.fetch_rates scheduled__2025-12-14T00:00:00+00:00 [queued]>
+[2025-12-15T15:25:46.665+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: fx_rates_daily_4.fetch_rates scheduled__2025-12-14T00:00:00+00:00 [queued]>
+[2025-12-15T15:25:46.665+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 1
+[2025-12-15T15:25:46.680+0000] {taskinstance.py:2330} INFO - Executing <Task(_PythonDecoratedOperator): fetch_rates> on 2025-12-14 00:00:00+00:00
+[2025-12-15T15:25:46.687+0000] {standard_task_runner.py:64} INFO - Started process 75273 to run task
+[2025-12-15T15:25:46.691+0000] {standard_task_runner.py:90} INFO - Running: ['airflow', 'tasks', 'run', 'fx_rates_daily_4', 'fetch_rates', 'scheduled__2025-12-14T00:00:00+00:00', '--job-id', '25', '--raw', '--subdir', 'DAGS_FOLDER/fx_rates.py', '--cfg-path', '/tmp/tmpm2mbvq1e']
+[2025-12-15T15:25:46.694+0000] {standard_task_runner.py:91} INFO - Job 25: Subtask fetch_rates
+[2025-12-15T15:25:46.746+0000] {task_command.py:426} INFO - Running <TaskInstance: fx_rates_daily_4.fetch_rates scheduled__2025-12-14T00:00:00+00:00 [running]> on host artefact-vm-emnabenkhelifa.europe-west9-b.c.essential-sum-478510-g1.internal
+[2025-12-15T15:25:46.827+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='fx_rates_daily_4' AIRFLOW_CTX_TASK_ID='fetch_rates' AIRFLOW_CTX_EXECUTION_DATE='2025-12-14T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2025-12-14T00:00:00+00:00'
+[2025-12-15T15:25:46.829+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2025-12-15T15:25:46.931+0000] {python.py:237} INFO - Done. Returned value was: data/2025-12-14/eurofx.json
+[2025-12-15T15:25:46.931+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2025-12-15T15:25:46.949+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=fx_rates_daily_4, task_id=fetch_rates, run_id=scheduled__2025-12-14T00:00:00+00:00, execution_date=20251214T000000, start_date=20251215T152546, end_date=20251215T152546
+[2025-12-15T15:25:46.984+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 0
+[2025-12-15T15:25:47.017+0000] {taskinstance.py:3503} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2025-12-15T15:25:47.021+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

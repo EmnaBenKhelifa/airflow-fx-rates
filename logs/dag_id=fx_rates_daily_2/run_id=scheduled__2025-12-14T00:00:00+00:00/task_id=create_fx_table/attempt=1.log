@@ -1,0 +1,55 @@
+[2025-12-15T15:08:45.741+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2025-12-15T15:08:45.762+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: fx_rates_daily_2.create_fx_table scheduled__2025-12-14T00:00:00+00:00 [queued]>
+[2025-12-15T15:08:45.770+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: fx_rates_daily_2.create_fx_table scheduled__2025-12-14T00:00:00+00:00 [queued]>
+[2025-12-15T15:08:45.770+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 1
+[2025-12-15T15:08:45.789+0000] {taskinstance.py:2330} INFO - Executing <Task(SQLExecuteQueryOperator): create_fx_table> on 2025-12-14 00:00:00+00:00
+[2025-12-15T15:08:45.795+0000] {standard_task_runner.py:64} INFO - Started process 66996 to run task
+[2025-12-15T15:08:45.801+0000] {standard_task_runner.py:90} INFO - Running: ['airflow', 'tasks', 'run', 'fx_rates_daily_2', 'create_fx_table', 'scheduled__2025-12-14T00:00:00+00:00', '--job-id', '19', '--raw', '--subdir', 'DAGS_FOLDER/fx_rates.py', '--cfg-path', '/tmp/tmpnhzi3tf1']
+[2025-12-15T15:08:45.804+0000] {standard_task_runner.py:91} INFO - Job 19: Subtask create_fx_table
+[2025-12-15T15:08:45.857+0000] {task_command.py:426} INFO - Running <TaskInstance: fx_rates_daily_2.create_fx_table scheduled__2025-12-14T00:00:00+00:00 [running]> on host artefact-vm-emnabenkhelifa.europe-west9-b.c.essential-sum-478510-g1.internal
+[2025-12-15T15:08:45.938+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='fx_rates_daily_2' AIRFLOW_CTX_TASK_ID='create_fx_table' AIRFLOW_CTX_EXECUTION_DATE='2025-12-14T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2025-12-14T00:00:00+00:00'
+[2025-12-15T15:08:45.941+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2025-12-15T15:08:45.941+0000] {sql.py:276} INFO - Executing: 
+        CREATE TABLE IF NOT EXISTS fx_rates (
+            base_currency  text,
+            quote_currency text,
+            rate           numeric,
+            run_date       date,
+            PRIMARY KEY (quote_currency, run_date)
+        );
+        
+[2025-12-15T15:08:45.947+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2025-12-15T15:08:45.952+0000] {taskinstance.py:2905} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/emna/.pyenv/versions/3.11.8/envs/fx_rate/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emna/.pyenv/versions/3.11.8/envs/fx_rate/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emna/.pyenv/versions/3.11.8/envs/fx_rate/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 401, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emna/.pyenv/versions/3.11.8/envs/fx_rate/lib/python3.11/site-packages/airflow/providers/common/sql/operators/sql.py", line 277, in execute
+    hook = self.get_db_hook()
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/emna/.pyenv/versions/3.11.8/envs/fx_rate/lib/python3.11/site-packages/airflow/providers/common/sql/operators/sql.py", line 188, in get_db_hook
+    return self._hook
+           ^^^^^^^^^^
+  File "/home/emna/.pyenv/versions/3.11.8/lib/python3.11/functools.py", line 1001, in __get__
+    val = self.func(instance)
+          ^^^^^^^^^^^^^^^^^^^
+  File "/home/emna/.pyenv/versions/3.11.8/envs/fx_rate/lib/python3.11/site-packages/airflow/providers/common/sql/operators/sql.py", line 150, in _hook
+    conn = BaseHook.get_connection(conn_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emna/.pyenv/versions/3.11.8/envs/fx_rate/lib/python3.11/site-packages/airflow/hooks/base.py", line 83, in get_connection
+    conn = Connection.get_connection_from_secrets(conn_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emna/.pyenv/versions/3.11.8/envs/fx_rate/lib/python3.11/site-packages/airflow/models/connection.py", line 519, in get_connection_from_secrets
+    raise AirflowNotFoundException(f"The conn_id `{conn_id}` isn't defined")
+airflow.exceptions.AirflowNotFoundException: The conn_id `my_postgres` isn't defined
+[2025-12-15T15:08:45.960+0000] {taskinstance.py:1206} INFO - Marking task as FAILED. dag_id=fx_rates_daily_2, task_id=create_fx_table, run_id=scheduled__2025-12-14T00:00:00+00:00, execution_date=20251214T000000, start_date=20251215T150845, end_date=20251215T150845
+[2025-12-15T15:08:45.973+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 19 for task create_fx_table (The conn_id `my_postgres` isn't defined; 66996)
+[2025-12-15T15:08:46.013+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 1
+[2025-12-15T15:08:46.039+0000] {taskinstance.py:3503} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2025-12-15T15:08:46.047+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

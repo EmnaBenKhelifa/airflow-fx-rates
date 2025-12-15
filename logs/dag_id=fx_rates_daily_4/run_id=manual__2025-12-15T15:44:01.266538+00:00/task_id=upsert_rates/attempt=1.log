@@ -1,0 +1,54 @@
+[2025-12-15T15:44:32.935+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2025-12-15T15:44:32.954+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: fx_rates_daily_4.upsert_rates manual__2025-12-15T15:44:01.266538+00:00 [queued]>
+[2025-12-15T15:44:32.962+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: fx_rates_daily_4.upsert_rates manual__2025-12-15T15:44:01.266538+00:00 [queued]>
+[2025-12-15T15:44:32.963+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 1
+[2025-12-15T15:44:32.980+0000] {taskinstance.py:2330} INFO - Executing <Task(SQLExecuteQueryOperator): upsert_rates> on 2025-12-15 15:44:01.266538+00:00
+[2025-12-15T15:44:32.986+0000] {standard_task_runner.py:64} INFO - Started process 81889 to run task
+[2025-12-15T15:44:32.991+0000] {standard_task_runner.py:90} INFO - Running: ['airflow', 'tasks', 'run', 'fx_rates_daily_4', 'upsert_rates', 'manual__2025-12-15T15:44:01.266538+00:00', '--job-id', '50', '--raw', '--subdir', 'DAGS_FOLDER/fx_rates.py', '--cfg-path', '/tmp/tmpw3hsxu2a']
+[2025-12-15T15:44:32.994+0000] {standard_task_runner.py:91} INFO - Job 50: Subtask upsert_rates
+[2025-12-15T15:44:33.038+0000] {task_command.py:426} INFO - Running <TaskInstance: fx_rates_daily_4.upsert_rates manual__2025-12-15T15:44:01.266538+00:00 [running]> on host artefact-vm-emnabenkhelifa.europe-west9-b.c.essential-sum-478510-g1.internal
+[2025-12-15T15:44:33.127+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='fx_rates_daily_4' AIRFLOW_CTX_TASK_ID='upsert_rates' AIRFLOW_CTX_EXECUTION_DATE='2025-12-15T15:44:01.266538+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-12-15T15:44:01.266538+00:00'
+[2025-12-15T15:44:33.129+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2025-12-15T15:44:33.130+0000] {sql.py:276} INFO - Executing: 
+            WITH data AS (
+                SELECT *
+                FROM json_to_recordset(%(rows_json)s::json)
+                    AS t(base text, quote text, rate numeric)
+                ),
+            upsert AS (
+                INSERT INTO fx_rates (base_currency, quote_currency, rate, run_date)
+                SELECT base, quote, rate, %(run_dt)s::date
+                FROM data
+                ON CONFLICT (quote_currency, run_date) DO UPDATE
+                    SET rate = EXCLUDED.rate,
+                        base_currency = EXCLUDED.base_currency
+                RETURNING 1
+            )
+            SELECT COUNT(*) FROM upsert;
+            
+[2025-12-15T15:44:33.135+0000] {base.py:84} INFO - Using connection ID 'my_postgres' for task execution.
+[2025-12-15T15:44:33.142+0000] {base.py:84} INFO - Using connection ID 'my_postgres' for task execution.
+[2025-12-15T15:44:33.156+0000] {sql.py:457} INFO - Running statement: 
+            WITH data AS (
+                SELECT *
+                FROM json_to_recordset(%(rows_json)s::json)
+                    AS t(base text, quote text, rate numeric)
+                ),
+            upsert AS (
+                INSERT INTO fx_rates (base_currency, quote_currency, rate, run_date)
+                SELECT base, quote, rate, %(run_dt)s::date
+                FROM data
+                ON CONFLICT (quote_currency, run_date) DO UPDATE
+                    SET rate = EXCLUDED.rate,
+                        base_currency = EXCLUDED.base_currency
+                RETURNING 1
+            )
+            SELECT COUNT(*) FROM upsert;
+            , parameters: {'rows_json': '[{"base": "EUR", "quote": "USD", "rate": "1.1753"}, {"base": "EUR", "quote": "JPY", "rate": "182.32"}, {"base": "EUR", "quote": "BGN", "rate": "1.9558"}, {"base": "EUR", "quote": "CZK", "rate": "24.299"}, {"base": "EUR", "quote": "DKK", "rate": "7.4704"}, {"base": "EUR", "quote": "GBP", "rate": "0.87790"}, {"base": "EUR", "quote": "HUF", "rate": "385.15"}, {"base": "EUR", "quote": "PLN", "rate": "4.2215"}, {"base": "EUR", "quote": "RON", "rate": "5.0929"}, {"base": "EUR", "quote": "SEK", "rate": "10.9155"}, {"base": "EUR", "quote": "CHF", "rate": "0.9355"}, {"base": "EUR", "quote": "ISK", "rate": "148.20"}, {"base": "EUR", "quote": "NOK", "rate": "11.9075"}, {"base": "EUR", "quote": "TRY", "rate": "50.1840"}, {"base": "EUR", "quote": "AUD", "rate": "1.7669"}, {"base": "EUR", "quote": "BRL", "rate": "6.3322"}, {"base": "EUR", "quote": "CAD", "rate": "1.6169"}, {"base": "EUR", "quote": "CNY", "rate": "8.2824"}, {"base": "EUR", "quote": "HKD", "rate": "9.1462"}, {"base": "EUR", "quote": "IDR", "rate": "19607.06"}, {"base": "EUR", "quote": "ILS", "rate": "3.7742"}, {"base": "EUR", "quote": "INR", "rate": "106.6530"}, {"base": "EUR", "quote": "KRW", "rate": "1721.99"}, {"base": "EUR", "quote": "MXN", "rate": "21.1322"}, {"base": "EUR", "quote": "MYR", "rate": "4.8099"}, {"base": "EUR", "quote": "NZD", "rate": "2.0290"}, {"base": "EUR", "quote": "PHP", "rate": "69.300"}, {"base": "EUR", "quote": "SGD", "rate": "1.5148"}, {"base": "EUR", "quote": "THB", "rate": "36.993"}, {"base": "EUR", "quote": "ZAR", "rate": "19.7182"}]', 'run_dt': '2025-12-15'}
+[2025-12-15T15:44:33.158+0000] {sql.py:466} INFO - Rows affected: 1
+[2025-12-15T15:44:33.166+0000] {logging_mixin.py:188} WARNING - /home/emna/.pyenv/versions/3.11.8/envs/fx_rate/lib/python3.11/site-packages/***/providers/common/sql/hooks/sql.py:407 AirflowProviderDeprecationWarning: Call to deprecated method _make_common_data_structure. (The `_make_serializable` method is deprecated and support will be removed in a future version of the common.sql provider. Please update the DbApiHook's provider to a version based on common.sql >= 1.9.1.)
+[2025-12-15T15:44:33.168+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2025-12-15T15:44:33.185+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=fx_rates_daily_4, task_id=upsert_rates, run_id=manual__2025-12-15T15:44:01.266538+00:00, execution_date=20251215T154401, start_date=20251215T154432, end_date=20251215T154433
+[2025-12-15T15:44:33.243+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 0
+[2025-12-15T15:44:33.266+0000] {taskinstance.py:3503} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2025-12-15T15:44:33.270+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
